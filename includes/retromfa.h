@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:58:39 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 18:28:53 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 18:38:13 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 
 # define SIG_15 "\x06\x10\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
 # define SIG_24 "\x04\x10\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
-# define MAX_IMAGES 50
+# define MAX_IMAGES 5
 # define MAX_SIGNATURES 10000
 
 typedef struct s_image

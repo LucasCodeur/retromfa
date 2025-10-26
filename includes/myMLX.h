@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:47:04 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 15:37:51 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 19:14:09 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,8 +41,8 @@ typedef struct s_canvas {
 int	    close_window(t_canvas *canvas);
 int	    key_hook(int keycode, t_canvas *canvas);
 int     close_window(t_canvas *canvas);
-void    init_canvas(t_canvas *canvas, void *mlx, void *win, t_image *imgs, int total_images);
-void    start_mlx(int img_count, t_image imgs[MAX_IMAGES]);
+int    init_canvas(t_canvas *canvas, void *mlx, void *win, t_image *imgs, int total_images);
+int    start_mlx(int img_count, t_image imgs[MAX_IMAGES]);
 void    draw_image_mlx(t_canvas *canvas, int index);
 
 #endif
