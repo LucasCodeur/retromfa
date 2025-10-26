@@ -18,7 +18,7 @@ MAKE            := make
 RM              := rm -f
 RM_DIR          := rm -rf
 
-CFLAGS          := -Wall -Wextra -Werror
+CFLAGS          := -Wall -Wextra -Werror -g3
 CCFLAGS			:= -MMD -MP -I $(INCLUDE_DIR)
 LDFLAGS			:= -lm
 

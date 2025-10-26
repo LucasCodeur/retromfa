@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 13:04:54 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 17:50:26 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 18:22:26 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,16 @@ static int create_image(t_image* img, uint8_t* data, size_t offset, int width, i
 {
     img->width = width;
     img->height = height;
+    img->bpp_origin = bpp;
     img->bpp = 24;
+    if (width % 2 == 1 && bpp == 24)
+    {
+        img->width++;
+        width++;
+    }
     img->rgb = (uint8_t*)malloc(width * height * 3);
-    if (!img->rgb) return 0;
+    if (!img->rgb)
+        return 0;
 
     if (bpp == 15)
         convert_rgb555_to_rgb888(data + offset, img->rgb, width, height);

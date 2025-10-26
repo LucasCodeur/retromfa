@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:50:07 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 15:37:00 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 18:29:37 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int find_signatures(const uint8_t* data, size_t size, size_t* positions)
 	count = 0;
 	for (size_t i = 0; i < size - 3; i++)
     {
-		if (memcmp(data + i, SIG_15, 4) == 0 || memcmp(data + i, SIG_24, 4) == 0)
+		if (memcmp(data + i, SIG_15, 12) == 0 || memcmp(data + i, SIG_24, 12) == 0)
         {
 			positions[count++] = i;
 			if (count >= MAX_SIGNATURES)

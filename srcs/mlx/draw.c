@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:45:14 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 15:36:33 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 18:23:40 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void draw_image_mlx(t_canvas *canvas, int index)
 
     if (index < 0 || index >= canvas->total_images)
         return;
-
+ 
     img = &canvas->imgs[index];
 
     if (!img->rgb || img->width <= 0 || img->height <= 0)
@@ -36,7 +36,11 @@ void draw_image_mlx(t_canvas *canvas, int index)
             for (int x = 0; x < img->width; x++)
 			{
                 int idx = (y * img->width + x) * 3;
-                int color = (img->rgb[idx] << 16) | (img->rgb[idx + 1] << 8) | img->rgb[idx + 2];
+				int color;
+				if (canvas->imgs->bpp_origin == 24)
+                	color = (img->rgb[idx + 2] << 16) | (img->rgb[idx + 1] << 8) | img->rgb[idx];
+				else
+					color = (img->rgb[idx] << 16) | (img->rgb[idx + 1] << 8) | img->rgb[idx + 2];
                 char *dst = canvas->addrs[index] + (y * canvas->line_length + x * (canvas->bits_per_pixel / 8));
                 *(unsigned int *)dst = color;
             }
