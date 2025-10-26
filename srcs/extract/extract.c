@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 13:04:54 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 14:03:25 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 14:53:51 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,7 +80,7 @@ int scan_and_load_images(const char* path, int default_w, int default_h, t_image
 	loaded = 0;
 
 	for (int i = 0; i < sig_count && loaded < MAX_IMAGES; i++)
-        load_images(default_h, default_w, size, data, imgs, sig_positions, sig_count);
+        loaded = load_images(default_h, default_w, size, data, imgs, sig_positions, sig_count);
 	free(data);
 	return loaded;
 }

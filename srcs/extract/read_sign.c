@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 13:12:18 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 14:12:03 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 14:44:25 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,45 +15,30 @@
 
 uint8_t* read_rgb555(const uint8_t* data, int width, int height)
 {
-    int size = width * height * 3;
-    uint8_t*	pixels = malloc(sizeof(uint8_t) * size);
-    if (!pixels)
-	    return (NULL);
-    int	i =0;
-    int j = 0;
-    int	val = 0;
-    int	r = 0;
-    int g = 0;
-    int b = 0;
-    while (i < size)
+	int size = width * height * 3;
+	uint8_t* img = malloc(size);
+	if (!img)
+        return NULL;
+
+	for (int i = 0, j = 0; i < width * height * 2; i += 2, j += 3)
     {
-        if (i + 1 >= size)
-            break ;
-        i += 2;
-        val = data[i] | (data[i + 1] << 8);
-        r = (val >> 10) & 0x1F;
-        g = (val >> 5) & 0x1F;
-        b = val & 0x1F;
-        pixels[j++] = r * 255 / 31;
-        pixels[j++] = g * 255 / 31;
-        pixels[j++] = b * 255 / 31;
-    }
-    int size_of_pixels = j;
-    while (size_of_pixels < width * height)
-    {
-        pixels[j++] = 0;
-        pixels[j++] = 0;
-        pixels[j++] = 0;
-    }
-    return (pixels);
-}
+		uint16_t pixel = data[i] | (data[i + 1] << 8);
+		uint8_t r = ((pixel >> 10) & 0x1F) << 3;
+		uint8_t g = ((pixel >> 5) & 0x1F) << 3;
+		uint8_t b = (pixel & 0x1F) << 3;
+		img[j] = r;
+		img[j + 1] = g;
+		img[j + 2] = b;
+	}
+	return img;
+}    
 
 uint8_t* read_rgb888(const uint8_t* data, int width, int height)
 {
-    int size = sizeof(uint8_t) * (width * height * 3);
-    uint8_t*	pixels = malloc(size);
-    if (!pixels)
-	    return (NULL);
-    memcpy((void *)data, (void *)pixels, size);
-    return (pixels);
+	int size = width * height * 3;
+	uint8_t* img = malloc(size);
+	if (!img)
+        return NULL;
+    memcpy(img, data, size);
+    return (img);
 }

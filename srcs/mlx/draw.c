@@ -6,11 +6,10 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:45:14 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 14:03:48 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 15:10:31 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../.minilibx-linux/mlx.h"
 #include "retromfa.h"
 #include "myMLX.h"
 
