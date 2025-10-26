@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:45:14 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 18:23:40 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 20:32:10 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ void draw_image_mlx(t_canvas *canvas, int index)
     if (!canvas->mlx_imgs[index])
 	{
         canvas->mlx_imgs[index] = mlx_new_image(canvas->mlx, img->width, img->height);
+		if (canvas->mlx_imgs[index] == NULL)
+			return ;
         canvas->addrs[index] = mlx_get_data_addr(canvas->mlx_imgs[index], &canvas->bits_per_pixel,
                                                  &canvas->line_length, &canvas->endian);
         for (int y = 0; y < img->height; y++)

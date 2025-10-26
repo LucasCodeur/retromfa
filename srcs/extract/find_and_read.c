@@ -6,11 +6,12 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:50:07 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 19:10:30 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 20:17:10 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "retromfa.h"
+#include <errno.h> 
 
 uint8_t* read_file(const char* path, size_t* size_out) 
 {
@@ -20,12 +21,33 @@ uint8_t* read_file(const char* path, size_t* size_out)
 
 	if (!f)
         return NULL;
-	fseek(f, 0, SEEK_END);
+	if (fseek(f, 0, SEEK_END) != 0)
+	{
+		fprintf(stderr, "Error in fseek\n");
+		return NULL;
+	}
 	size = ftell(f);
+	if (f == NULL)
+	{
+		fprintf(stderr, "Error in ftell\n");
+		return NULL;
+	}
 	rewind(f);
 	data = malloc(size);
-	fread(data, 1, size, f);
+	int read = fread(data, 1, size, f);
 	fclose(f);
+	if (errno == EIO)
+	{
+		fprintf(stderr, "Error IO in fread\n");
+		return NULL;
+	}
+	else if (read == 0)
+	{
+		if (data != NULL)
+			free(data);
+		printf("Empty file\n");
+		exit(0);
+	}
 	*size_out = size;
 	return data;
 }

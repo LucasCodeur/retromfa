@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:35:49 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 19:50:59 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 20:25:35 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,9 +40,8 @@ int main(int argc, char *argv[])
         return 0;
     }
 
-    if (start_mlx(img_count, imgs) == 1)
-        return 1;
+    int err = start_mlx(img_count, imgs);
     for (int i = 0; i < img_count; i++)
         free(imgs[i].rgb);
-    return 0;
+    return err;
 }
