@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:58:39 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 17:19:42 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 17:50:45 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,17 +34,12 @@ typedef struct s_image
     struct s_image *next;
 } t_image;
 
-typedef struct s_size
-{
-    size_t width;
-    size_t height;
-    size_t block_size;
-} t_size;
-
-uint8_t*    read_rgb555(const uint8_t* data, int width, int height);
-uint8_t*    read_rgb888(const uint8_t* data, int width, int height);
+void convert_rgb555_to_rgb888(const uint8_t* src, uint8_t* dst, int width, int height);
+void copy_rgb888(const uint8_t* src, uint8_t* dst, int width, int height);
 uint8_t*    read_file(const char* path, size_t* size_out);
 int         find_signatures(const uint8_t* data, size_t size, size_t* positions);
-int         scan_and_load_images(const char* path, int default_w, int default_h, t_image imgs[MAX_IMAGES]);
-
+int         scan_and_load_images(const char* path, int default_width, int default_height, t_image* imgs);
+void        guess_dims_from_prev(const uint8_t* prev_bytes, size_t prev_len, int bpp, size_t data_size,
+                          int* width, int* height, size_t* block_size, char* method);
+                          
 #endif

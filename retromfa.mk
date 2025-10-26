@@ -13,6 +13,7 @@ SRC += $(addprefix $(EXTRACT_DIR), $(addsuffix .c, $(EXTRACT_SRC)))
 
 override EXTRACT_SRC := \
 	extract \
+    guess_dims \
 	find_and_read \
 	read_sign \
 
