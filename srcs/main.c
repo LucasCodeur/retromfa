@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:35:49 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 19:23:37 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 19:50:59 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,15 @@ int main(int argc, char *argv[])
     t_image imgs[MAX_IMAGES];
     int img_count;
 
-    if (argc < 2)
+    if (argc != 2)
     {
-        printf("Usage: %s <fichier.bin>\n", argv[0]);
+        fprintf(stderr, "Usage: %s <fichier.mfa>\n", argv[0]);
+        return 1;
+    }
+    int i = strlen(argv[1]);
+    if (argv[1][i - 1] != 'a' || argv[1][i - 2] != 'f' || argv[1][i - 3] != 'm' || argv[1][i - 4] != '.')
+    {
+        fprintf(stderr, "Usage with extention mfa only\n");
         return 1;
     }
     bzero(&imgs, sizeof(t_image));

@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 13:04:54 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 19:07:59 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 19:43:28 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static uint8_t* load_file(const char* path, size_t* out_size)
 {
     uint8_t* data = read_file(path, out_size);
     if (!data)
-        printf("Failed to read file: %s\n", path);
+        fprintf(stderr, "Failed to read file: %s\n", path);
     return data;
 }
 

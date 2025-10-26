@@ -1,8 +1,0 @@
-{
-    "files.associations": {
-        "retromfa.h": "c",
-        "mlx.h": "c",
-        "mymlx.h": "c",
-        "string.h": "c"
-    }
-}

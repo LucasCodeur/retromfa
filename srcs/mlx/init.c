@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 13:09:27 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 19:33:25 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 19:36:34 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,12 @@
 
 static int close_window_without_free(t_canvas *canvas)
 {
-    int size = sizeof(&canvas->imgs) / sizeof(canvas->imgs[0]);
-    for (int i = 0; i < size; i++)
+    for (int i = 0; i < canvas->total_images; i++)
     {
-        printf("JE SUIS A %d\n", i);
-        if (canvas->imgs != NULL)
+        if (canvas->imgs[i].rgb != NULL)
         {
             free(canvas->imgs[i].rgb);
-            printf("JE FREE");
+            canvas->imgs[i].rgb = NULL;
         }
     }
     mlx_destroy_window(canvas->mlx, canvas->win);
@@ -42,7 +40,7 @@ int init_canvas(t_canvas *canvas, void *mlx, void *win, t_image *imgs, int total
     canvas->mlx_imgs = malloc(sizeof(void*) * total_images);
     if (!canvas->mlx_imgs)
         return close_window_without_free(canvas);
-    canvas->addrs = NULL; //malloc(sizeof(char*) * total_images);
+    canvas->addrs = malloc(sizeof(char*) * total_images);
     if (!canvas->addrs)
     {
         free(canvas->mlx_imgs);

@@ -47,12 +47,6 @@ $(EXEC_DIR):
 	mkdir -p $(EXEC_DIR)
 .PHONY: $(EXEC_DIR)
 
-$(UNIT_TEST_EXEC): all $(OBJS) $(UNIT_TEST_SRC) | $(EXEC_DIR)
-	echo "$(PURPLE)Compiling unit tests...$(RESET)"
-	$(CC) $(CFLAGS) $(CCFLAGS) -o $@ $(TEST_OBJS) $(UNIT_TEST_SRC) $(LDFLAGS)
-	echo "$(GREEN)Unit tests compiled successfully!$(RESET)"
-.PHONY: $(UNIT_TEST_EXEC)
-
 clean:
 	$(RM_DIR) $(OBJS_DIR)
 	$(MAKE) -C $(LIBMLX_DIR) clean
@@ -71,22 +65,6 @@ fclean: clean
 	echo "                         じしˍ,)ノ"
 	echo "$(RESET)"
 .PHONY: fclean
-
-launch: all
-	echo "$(PURPLE)────────────────────────────────────────────$(RESET)"
-	echo "$(PURPLE)🚀 Launching $(NAME) with args: $(BOLD_UNDERLINE)$(ARGS)$(RESET)"
-	echo "$(PURPLE)────────────────────────────────────────────$(RESET)"
-	./$(EXEC) $(ARGS)
-	echo "$(GREEN)────────────────────────────────────────────$(RESET)"
-	echo "$(GREEN)✅ Execution of $(NAME) finished! ✨$(RESET)"
-	echo "$(GREEN)────────────────────────────────────────────$(RESET)"
-.PHONY: launch
-
-unit_test: $(OBJS_DIR) $(UNIT_TEST_EXEC)
-	echo "$(GREEN)Running unit tests...$(RESET)"
-	./$(UNIT_TEST_EXEC)
-	$(RM) $(UNIT_TEST_EXEC)
-.PHONY: unit_test
 
 re: fclean all
 .PHONY: re
