@@ -6,7 +6,7 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:47:04 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 13:12:58 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 14:05:33 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,9 @@
 # define WIN_H 600
 # define ESC 65307
 # define SPACE 32
+
+# include "retromfa.h"
+# include "../.minilibx-linux/mlx.h"
 
 typedef struct
 {
@@ -40,5 +43,8 @@ typedef struct
 void	init_canvas(t_canvas *canvas, int width, int height);
 int	    close_window(t_canvas *canvas);
 int	    key_hook(int keycode, t_canvas *canvas);
+void    draw_image_mlx(t_canvas *canvas, t_image *img);
+int     close_window(t_canvas *canvas);
+void    init_canvas(t_canvas *canvas, int width, int height);
 
-#endif MYMLX_H
+#endif

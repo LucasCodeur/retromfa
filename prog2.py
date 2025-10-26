@@ -20,7 +20,7 @@ def read_rgb555(data, width, height):
     img = Image.new("RGB", (width, height))
     img.putdata(pixels[:width * height])
     return img
-
+    
 def read_rgb888(data, width, height):
     total_bytes = width * height * 3
     if len(data) < total_bytes:

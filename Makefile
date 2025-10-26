@@ -10,9 +10,9 @@ TEST_OBJS   	:= $(filter-out $(OBJS_DIR)srcs/main.o, $(OBJS))
 all: $(NAME)
 .PHONY: all
 
-$(NAME): $(LIBFT_NAME) $(LIBMLX_NAME) Makefile $(OBJS) | $(EXEC_DIR)
+$(NAME): $(LIBMLX_NAME) Makefile $(OBJS) | $(EXEC_DIR)
 	echo "$(PURPLE)Compiling $(NAME) in progress...$(RESET)"
-	$(CC) $(CFLAGS) $(CCFLAGS) -o $(EXEC) $(OBJS) $(LIBFT_PATH) $(LIBMLX_PATH) -lXext -lX11 -lm $(LDFLAGS)
+	$(CC) $(CFLAGS) $(CCFLAGS) -o $(EXEC) $(OBJS) $(LIBMLX_PATH) -lXext -lX11 -lm $(LDFLAGS)
 	echo "$(GREEN)$(EXEC) completed successfully!$(RESET)"
 
 	echo "$(GREEN)"
@@ -27,9 +27,6 @@ $(NAME): $(LIBFT_NAME) $(LIBMLX_NAME) Makefile $(OBJS) | $(EXEC_DIR)
 	echo "                      (ノ"
 	echo "$(RESET)"
 .PHONY: $(NAME)
-
-$(LIBFT_NAME): FORCE
-	$(MAKE) -sC $(LIBFT_DIR)
 
 $(LIBMLX_NAME): FORCE
 	$(MAKE) -sC $(LIBMLX_DIR)
@@ -58,14 +55,12 @@ $(UNIT_TEST_EXEC): all $(OBJS) $(UNIT_TEST_SRC) | $(EXEC_DIR)
 
 clean:
 	$(RM_DIR) $(OBJS_DIR)
-	$(MAKE) -C $(LIBFT_DIR) clean
 	$(MAKE) -C $(LIBMLX_DIR) clean
 	echo "$(RED)Cleaning of .o and .d files completed successfully! ／人◕ ‿‿ ◕人＼$(RESET)"
 .PHONY: clean
 
 fclean: clean
 	$(RM_DIR) $(EXEC_DIR)
-	$(MAKE) -C $(LIBFT_DIR) fclean
 	echo "$(RED)"
 	echo "┌──────────────────────────────────────────────────────────┐"
 	echo "│      Deletion finished successfully! ( ◔ ω ◔) ノシ       │"

@@ -6,21 +6,13 @@
 /*   By: tarini <tarini@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/26 12:45:14 by tarini            #+#    #+#             */
-/*   Updated: 2025/10/26 13:10:18 by tarini           ###   ########.fr       */
+/*   Updated: 2025/10/26 14:03:48 by tarini           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../.minilibx-linux/mlx.h"
 #include "retromfa.h"
 #include "myMLX.h"
-
-static int	close_window(t_canvas *canvas)
-{
-	mlx_destroy_window(canvas->mlx, canvas->win);
-	mlx_destroy_display(canvas->mlx);
-	free(canvas->mlx);
-	exit(0);
-}
 
 void draw_image_mlx(t_canvas *canvas, t_image *img)
 {
